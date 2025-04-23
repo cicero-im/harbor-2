@@ -1,5 +1,5 @@
 import re
-import requests
+from security import safe_requests
 
 url_regex = r"(?i)\b((?:https?://|www\d{0,3}[.]|[a-z0-9.\-]+[.][a-z]{2,4}/)(?:[^\s()<>]+|\(([^\s()<>]+|(\([^\s()<>]+\)))*\))+(?:\(([^\s()<>]+|(\([^\s()<>]+\)))*\)|[^\s`!()\[\]{};:'\".,<>?«»“”‘’]))"
 prompt = """
@@ -31,7 +31,7 @@ async def apply(chat, llm):
   content = ""
   for url in urls:
     await llm.emit_status(f"Reading {url[0]}...")
-    content += requests.get(url[0]).text
+    content += safe_requests.get(url[0]).text
 
   await llm.stream_final_completion(
     prompt=prompt,
