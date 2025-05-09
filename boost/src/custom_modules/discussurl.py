@@ -31,7 +31,7 @@ async def apply(chat, llm):
   content = ""
   for url in urls:
     await llm.emit_status(f"Reading {url[0]}...")
-    content += requests.get(url[0]).text
+    content += requests.get(url[0], timeout=60).text
 
   await llm.stream_final_completion(
     prompt=prompt,
