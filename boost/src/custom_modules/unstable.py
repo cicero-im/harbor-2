@@ -1,8 +1,9 @@
+import secrets
+
 ID_PREFIX = "unstable"
 
 import chat as ch
 import llm
-import random
 
 extreme_traits = [
   "Eccentric", "Obsessive", "Impulsive", "Paranoid", "Narcissistic",
@@ -19,9 +20,9 @@ reply_styles = [
 
 # Function to generate a random personality description
 def random_personality():
-  selected_traits = random.sample(extreme_traits, 3)
-  selected_temperament = random.choice(temperaments)
-  selected_reply_style = random.choice(reply_styles)
+  selected_traits = secrets.SystemRandom().sample(extreme_traits, 3)
+  selected_temperament = secrets.choice(temperaments)
+  selected_reply_style = secrets.choice(reply_styles)
 
   description = (
     f"You are {', '.join(selected_traits)}. "

@@ -1,7 +1,7 @@
-import random
 
 import chat as ch
 import llm
+import secrets
 
 ID_PREFIX = 'wswp'
 
@@ -12,7 +12,7 @@ def swap_words(**args) -> str:
   words = text.split(' ')
 
   for i in range(len(words) - 1):
-    if random.random() < probability:
+    if secrets.SystemRandom().random() < probability:
       # Swap current word with the next one
       words[i], words[i + 1] = words[i + 1], words[i]
 

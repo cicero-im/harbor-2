@@ -1,7 +1,7 @@
-import random
 
 from typing import List, Optional
 import log
+import secrets
 
 logger = log.setup_logger(__name__)
 
@@ -31,7 +31,7 @@ class ChatNode:
 
   def __init__(self, **kwargs):
     self.id = ''.join(
-      random.choices('abcdefghijklmnopqrstuvwxyz0987654321', k=4)
+      secrets.SystemRandom().choices('abcdefghijklmnopqrstuvwxyz0987654321', k=4)
     )
     self.content = kwargs.get('content', '')
     self.role = kwargs.get('role', '')

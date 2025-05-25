@@ -7,10 +7,10 @@ from config import MCTS_STRAT, MCTS_STRAT_PARAMS, MCTS_EXPLORATION_CONSTANT, MCT
 
 import llm
 import log
-import random
 import math
 import chat as ch
 import selection
+import secrets
 
 # ==============================================================================
 
@@ -151,14 +151,14 @@ class MCTS:
     logger.debug(f"Expanding node {node.id}...")
     await self.llm.emit_status(f"Thinking about {node.id}...")
 
-    for _ in range(random.randint(self.thoughts, self.thoughts + 1)):
+    for _ in range(secrets.SystemRandom().randint(self.thoughts, self.thoughts + 1)):
       thought = await self.generate_thought(node.content)
       await self.llm.emit_message(f"\nThought: {thought}\n")
       new_content = await self.update_approach(node.content, thought)
       child = self.create_node(content=new_content, parent=node)
       node.add_child(child)
 
-    return random.choice(node.children)
+    return secrets.choice(node.children)
 
   async def simulate(self, node: MCTSNode):
     logger.debug(f"Simulating node {node.id}...")

@@ -1,8 +1,8 @@
-import random
 
 import chat as ch
 import llm
 import log
+import secrets
 
 ID_PREFIX = 'pad'
 
@@ -73,7 +73,7 @@ def get_size(**kwargs):
 def pad_thinking(**kwargs):
   size = get_size(**kwargs)
   join = kwargs.get('join', '\n')
-  return join.join([random.choice(THINKING_2) for _ in range(size)])
+  return join.join([secrets.choice(THINKING_2) for _ in range(size)])
 
 
 def pad_newline(**kwargs):
@@ -88,11 +88,11 @@ def pad_space(**kwargs):
 
 def pad_random_nl(**kwargs):
   size = get_size(**kwargs)
-  return ''.join([random.choice([' ', '\n']) for _ in range(size)])
+  return ''.join([secrets.choice([' ', '\n']) for _ in range(size)])
 
 
 def random_alphabet():
-  return random.choice('abcdefghijklmnopqrstuvwxyz')
+  return secrets.choice('abcdefghijklmnopqrstuvwxyz')
 
 
 def pad_random_alphabet(**kwargs):
@@ -104,13 +104,13 @@ def pad_random_alphabet(**kwargs):
 
 def pad_random_words(**kwargs):
   size = get_size(**kwargs)
-  pad = ' '.join([random.choice(WORDS) for _ in range(size)])
+  pad = ' '.join([secrets.choice(WORDS) for _ in range(size)])
   return pad
 
 
 def pad_random_numbers(**kwargs):
   size = get_size(**kwargs)
-  pad = ' '.join([str(random.randint(0, 9)) for _ in range(size)])
+  pad = ' '.join([str(secrets.SystemRandom().randint(0, 9)) for _ in range(size)])
   return pad
 
 
@@ -129,7 +129,7 @@ def pad_random_thinking_steps(**kwargs):
   size = get_size(**kwargs)
   join = kwargs.get('join', '\n')
 
-  return join.join([f'Step {i}: {random.choice(THINKING_2)}...' for i in range(size)])
+  return join.join([f'Step {i}: {secrets.choice(THINKING_2)}...' for i in range(size)])
 
 
 PAD_TYPES = {

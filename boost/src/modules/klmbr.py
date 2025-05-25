@@ -1,7 +1,6 @@
 # klmbr - Kalambur
 # https://github.com/av/klmbr
 
-import random
 
 from config import KLMBR_MODS, KLMBR_PERCENTAGE, KLMBR_STRAT, KLMBR_STRAT_PARAMS
 
@@ -9,6 +8,7 @@ import log
 import llm
 import chat as ch
 import selection
+import secrets
 
 logger = log.setup_logger(__name__)
 
@@ -90,7 +90,7 @@ def capitalize(chars, idx):
 
 def diacritic(chars, idx):
   if chars[idx].isalpha():
-    return chars[idx] + random.choice(diacritics)
+    return chars[idx] + secrets.choice(diacritics)
   return chars[idx]
 
 
@@ -134,11 +134,11 @@ def modify_text(**kwargs):
   words = text.split()
   chars = list(text)
   num_chars_to_modify = max(1, int(len(chars) * (percentage / 100)))
-  indices_to_modify = random.sample(range(len(chars)), num_chars_to_modify)
+  indices_to_modify = secrets.SystemRandom().sample(range(len(chars)), num_chars_to_modify)
   word_mapping = {}
 
   for idx in indices_to_modify:
-    modification = random.choice(target_mods)
+    modification = secrets.choice(target_mods)
 
     current_length = 0
     for word_idx, word in enumerate(words):

@@ -7,7 +7,6 @@ version: 0.0.5
 """
 
 import logging
-import random
 import math
 import asyncio
 import json
@@ -24,6 +23,7 @@ from typing import (
 )
 from open_webui.constants import TASKS
 from open_webui.apps.ollama import main as ollama
+import secrets
 
 # ==============================================================================
 
@@ -147,11 +147,11 @@ def modify_text(text, percentage):
   words = text.split()
   chars = list(text)
   num_chars_to_modify = max(1, int(len(chars) * (percentage / 100)))
-  indices_to_modify = random.sample(range(len(chars)), num_chars_to_modify)
+  indices_to_modify = secrets.SystemRandom().sample(range(len(chars)), num_chars_to_modify)
   word_mapping = {}
 
   for idx in indices_to_modify:
-    modification = random.choice(mods)
+    modification = secrets.choice(mods)
 
     # Find the word that contains the current character
     current_length = 0
@@ -170,7 +170,7 @@ def modify_text(text, percentage):
     elif modification == "diacritic":
       if chars[idx].isalpha():
         diacritics = ["̀", "́", "̂", "̃", "̈", "̄", "̆", "̇", "̊", "̋"]
-        chars[idx] = chars[idx] + random.choice(diacritics)
+        chars[idx] = chars[idx] + secrets.choice(diacritics)
     elif modification == "leetspeak":
       leetspeak_map = {
         "a": "4",
@@ -225,7 +225,7 @@ class Node:
   value: float
 
   def __init__(self, **kwargs):
-    self.id = "".join(random.choices("abcdefghijklmnopqrstuvwxyz", k=4))
+    self.id = "".join(secrets.SystemRandom().choices("abcdefghijklmnopqrstuvwxyz", k=4))
     self.content = kwargs.get("content")
     self.parent = kwargs.get("parent")
     self.exploration_weight = kwargs.get(
@@ -300,7 +300,7 @@ class MCTS:
     logger.debug(f"Expanding node {node.id}...")
     await self.llm.progress(f"Thinking about {node.id}...")
 
-    for _ in range(random.randint(default_thoughts, default_thoughts + 1)):
+    for _ in range(secrets.SystemRandom().randint(default_thoughts, default_thoughts + 1)):
       await self.llm.emit_replace(self.mermaid(node))
       await self.llm.emit_message(f"Thought: ")
       thought = await self.llm.generate_thought(node.content)
@@ -310,7 +310,7 @@ class MCTS:
       child = Node(content=new_content, parent=node)
       node.add_child(child)
 
-    return random.choice(node.children)
+    return secrets.choice(node.children)
 
   async def simulate(self, node):
     logger.debug(f"Simulating node {node.id}...")

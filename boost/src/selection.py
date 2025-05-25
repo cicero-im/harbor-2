@@ -1,7 +1,7 @@
-import random
 import re
 
 from chat import Chat
+import secrets
 
 def percentage(chat: Chat, **kwargs):
   percentage = kwargs.get("percentage", 50)
@@ -47,7 +47,7 @@ def last(chat: Chat):
 
 
 def any(chat: Chat):
-  return [random.choice(chat.plain())]
+  return [secrets.choice(chat.plain())]
 
 
 selection_strategies = {
