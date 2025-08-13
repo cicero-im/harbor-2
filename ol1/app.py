@@ -39,7 +39,7 @@ def make_api_call(messages, max_tokens, is_final_answer=False):
                                          "stream": False,
                                          "format": "json",
                                          "options": parse_options(OLLAMA_OPTIONS),
-                                     })
+                                     }, timeout=60)
             response.raise_for_status()
             data = json.loads(response.json()["message"]["content"])
             if "title" not in data or "content" not in data:
